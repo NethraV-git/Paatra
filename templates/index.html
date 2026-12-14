@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="band hero"><div class="wrap">
+  <h1>Find the scholarships you’re actually eligible for</h1>
+  <p class="lede">Scholarship details are scattered across dozens of websites. Paatra checks your education, background and family income against 10 central government scholarships in one place, and tells you why you do or don’t qualify for each one.</p>
+  <div class="row">
+    <a class="btn" href="{{ url_for('check') }}">Check all schemes</a>
+    <a class="btn alt" href="#schemes">Browse schemes</a>
+  </div>
+  <div class="facts"><div><b>10</b>central schemes</div><div><b>2</b>just for women</div><div><b>4</b>quick steps</div></div>
+</div></section>
+
+<section class="band" id="schemes"><div class="wrap">
+  <h2>Scholarship schemes</h2>
+  <p class="lede">Tap a scheme for its criteria, documents, deadlines and official source.</p>
+  <div class="chips">
+    {% for t in tags %}<a class="chip" aria-pressed="{{ 'true' if t == tag else 'false' }}" href="{{ url_for('index', tag=t) }}#schemes">{{ t }}</a>{% endfor %}
+  </div>
+  <div class="grid">
+    {% for s in schemes %}
+    <a class="card" href="{{ url_for('scheme', sid=s.id) }}">
+      <span class="n">{{ s.ministry }}</span>
+      <h3>{{ s.name }}</h3>
+      <div>{% for t in s.tags %}<span class="tag{{ ' w' if t == 'Women' }}">{{ t }}</span>{% endfor %}</div>
+      <p>{{ s.who }}</p>
+      <span class="ben">{{ s.benefit }}</span>
+    </a>
+    {% else %}
+    <p>No schemes match this filter.</p>
+    {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

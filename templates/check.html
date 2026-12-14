@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Check eligibility – Paatra{% endblock %}
+{% block content %}
+<section class="band soft"><div class="sheet">
+  <h1 class="h1s">Check your eligibility</h1>
+  {% if focus %}{% for s in schemes if s.id == focus %}
+  <div class="focus">Checking for <b>{{ s.name }}</b>. You’ll see results for all {{ schemes|length }} schemes.</div>
+  {% endfor %}{% endif %}
+  {% if errors %}<div class="err" role="alert">{% for e in errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+  <div class="err" id="jserr" role="alert" hidden></div>
+
+  <div class="steps" id="bar" hidden>{% for _ in steps %}<span></span>{% endfor %}</div>
+  <form method="post" action="{{ url_for('check') }}" id="form" novalidate>
+    <input type="hidden" name="focus" value="{{ focus }}">
+    {% for st in steps %}
+    <fieldset class="step" data-step="{{ loop.index }}">
+      <legend><span class="stl">Step {{ loop.index }} of {{ steps|length }}</span>{{ st }}</legend>
+      {% set n = loop.index %}
+      {% for step, name, label, type, opts, hint, show in fields if step == n %}
+      <div class="f" data-show="{{ show }}">
+        {% if type == 'seg' %}
+        <span class="lb" id="l-{{ name }}">{{ label }}</span>
+        <div class="seg" role="radiogroup" aria-labelledby="l-{{ name }}">
+          {% for v, t in opts %}<label><input type="radio" name="{{ name }}" value="{{ v }}"{{ ' checked' if values.get(name) == v }}><span>{{ t }}</span></label>{% endfor %}
+        </div>
+        {% elif type == 'select' %}
+        <label for="{{ name }}">{{ label }}</label>
+        <select id="{{ name }}" name="{{ name }}">
+          <option value="">Choose…</option>
+          {% for v, t in opts %}<option value="{{ v }}"{{ ' selected' if values.get(name) == v }}>{{ t }}</option>{% endfor %}
+        </select>
+        {% else %}
+        <label for="{{ name }}">{{ label }}</label>
+        <input type="number" inputmode="decimal" id="{{ name }}" name="{{ name }}" min="0" step="any" value="{{ values.get(name, '') }}">
+        {% endif %}
+        {% if hint %}<small>{{ hint }}</small>{% endif %}
+      </div>
+      {% endfor %}
+      {% if n == steps|length %}
+      <p class="muted">Attach scans or photos, or just tick the papers you have. Files stay on your device and are <b>never uploaded</b>. Paatra uses this to show which documents you still need for each scheme you qualify for.</p>
+      <div class="docs">
+        {% for id, name in docs.items() %}
+        <div class="doc">
+          <label class="tick"><input type="checkbox" name="doc" value="{{ id }}"> <b>{{ name }}</b></label>
+          <span class="btn alt up">Attach<input type="file" accept="image/*,.pdf" data-doc="{{ id }}" aria-label="Attach {{ name }}"></span>
+          <span class="st"></span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </fieldset>
+    {% endfor %}
+    <div class="nav2">
+      <button type="button" class="btn alt" id="back" hidden>Back</button>
+      <button type="submit" class="btn em" id="next">See my results</button>
+    </div>
+  </form>
+</div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='form.js') }}"></script>{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Your results – Paatra{% endblock %}
+{% block content %}
+<section class="band soft"><div class="sheet">
+  <h1 class="h1s">Your results</h1>
+  <div class="sum">
+    <div class="big">{{ count }}/{{ results|length }}</div>
+    <div>
+      <b>{% if count %}You’re eligible for {{ count }} scheme{{ 's' if count > 1 }}{% else %}No confirmed matches right now{% endif %}</b>
+      <div class="muted">{% if maybe %}{{ maybe }} more could work once you confirm a detail.{% elif count %}Apply before the deadline on the official site.{% else %}Read the reasons below; marks and income limits can change next year.{% endif %}</div>
+    </div>
+  </div>
+
+  <div class="res">
+  {% for r in results %}{% set s = r.scheme %}
+    <article class="r{{ ' hl' if s.id == focus }}">
+      <div class="stamp s-{{ r.status }}">{{ {'eligible':'ELIGIBLE','check':'CONFIRM','not_eligible':'NOT ELIGIBLE'}[r.status] }}</div>
+      <h3><a href="{{ url_for('scheme', sid=s.id) }}">{{ s.name }}</a></h3>
+      {% if r.status == 'eligible' %}
+        <div class="okline">Meets all criteria · {{ s.benefit }}</div>
+      {% elif r.status == 'check' %}
+        <ul>{% for c in r.confirm %}<li>Confirm: {{ c }}</li>{% endfor %}</ul>
+      {% else %}
+        <ul>{% for c in r.reasons %}<li>{{ c }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if r.status != 'not_eligible' %}
+      <div class="dl">Documents:
+        {% for d in r.docs %}{% if d.attached %}<em>✓ {{ d.name }}</em>{% else %}<s>{{ d.name }}</s>{% endif %}{{ ' · ' if not loop.last }}{% endfor %}
+      </div>
+      <div class="dl">{{ s.deadline_note }} <a href="{{ s.apply_url }}" rel="noopener">Apply</a> · <a href="{{ s.source_url }}" rel="noopener">Official source</a></div>
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+  <p class="src">Rules last verified {{ results[0].scheme.last_verified }}. These results are a guide only: confirm eligibility, deadlines and documents on each scheme’s official page before applying.</p>
+  <div class="row" style="margin-top:16px">
+    <a class="btn alt" href="javascript:history.back()">Edit answers</a>
+    <a class="btn" href="{{ url_for('check') }}">Start over</a>
+  </div>
+</div></section>
+{% endblock %}

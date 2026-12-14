@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Paatra – Scholarship Eligibility Checker{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="{{ url_for('index') }}"><i>✓</i>Paatra</a>
+  <nav>
+    <a href="{{ url_for('index') }}#schemes">Schemes</a>
+    <a href="{{ url_for('check') }}">Check eligibility</a>
+    <a href="{{ url_for('about') }}">About</a>
+  </nav>
+</div></header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="band"><div class="wrap">
+  <p><b>Paatra</b> helps you discover scholarships. It doesn’t guarantee approval and doesn’t replace the official application. Always confirm eligibility, deadlines and documents on the official site, such as <a href="https://scholarships.gov.in">scholarships.gov.in</a> or <a href="https://www.myscheme.gov.in">myscheme.gov.in</a>.</p>
+  <p>Your answers are checked once and never saved. Documents you attach stay on your device.</p>
+</div></footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

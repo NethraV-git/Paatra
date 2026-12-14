@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ s.name }} – Paatra{% endblock %}
+{% block content %}
+<section class="band"><div class="sheet">
+  <p><a href="{{ url_for('index') }}#schemes">← All schemes</a></p>
+  <p class="n">{{ s.ministry }}</p>
+  <h1 class="h1s">{{ s.name }}</h1>
+  <div>{% for t in s.tags %}<span class="tag{{ ' w' if t == 'Women' }}">{{ t }}</span>{% endfor %}</div>
+  <p class="lede" style="margin-top:12px">{{ s.who }}</p>
+  <div class="sum"><div><span class="n">Benefit</span><div class="bigs">{{ s.benefit }}</div></div></div>
+
+  <h2 class="h2s">Eligibility criteria</h2>
+  <ul class="list">
+    <li>Indian citizen{% if s.states != 'ALL' %}, resident of {{ s.states }}{% endif %}</li>
+    {% for c in s.criteria %}<li>{{ c.label }}</li>{% endfor %}
+  </ul>
+
+  <h2 class="h2s">Documents you’ll need</h2>
+  <ul class="list">{% for d in s.documents %}<li>{{ d.name }}</li>{% endfor %}</ul>
+
+  <h2 class="h2s">Deadlines and renewal</h2>
+  <p>{{ s.deadline_note }}</p>
+  <p>{{ s.renewal_note }}</p>
+
+  <div class="row" style="margin:24px 0">
+    <a class="btn em" href="{{ url_for('check', focus=s.id) }}">Check my eligibility</a>
+    <a class="btn alt" href="{{ s.apply_url }}" rel="noopener">Apply on official site</a>
+  </div>
+  <p class="src">Source: <a href="{{ s.source_url }}" rel="noopener">official scheme page</a> · Rules v{{ s.rule_version }} · last verified {{ s.last_verified }}</p>
+</div></section>
+{% endblock %}

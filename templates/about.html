@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}About – Paatra{% endblock %}
+{% block content %}
+<section class="band"><div class="sheet">
+  <h1 class="h1s">How Paatra works</h1>
+  <ol class="list">
+    <li><b>You enter your details</b>: state, category, course, year of study, marks and family income. Only questions that apply to you are shown.</li>
+    <li><b>Paatra checks them against stored rules.</b> Each scholarship’s criteria live in an SQLite database, one rule per row.</li>
+    <li><b>You get a verdict for every scheme</b>: <i>Eligible</i>, <i>Not eligible</i> with the exact reason, or <i>Confirm</i> when something depends on a detail you’re unsure of or on pending results.</li>
+    <li><b>You apply on the official site.</b> Each result links to the scheme’s official page, deadlines and the documents you still need.</li>
+  </ol>
+
+  <h2 class="h2s">Privacy</h2>
+  <p>Answers are used for one check and never written to the database or logs. Documents you attach are read only by your browser to tick off the checklist; they are never sent to the server.</p>
+
+  <h2 class="h2s">Rule audit log</h2>
+  <p class="muted">Every rule change is recorded with its date, version and source, so outdated rules and wrong results can be traced.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Date</th><th>Scheme</th><th>Version</th><th>Change</th><th>Source</th></tr></thead>
+    <tbody>
+    {% for a in audit %}
+      <tr><td class="nw">{{ a.changed_on }}</td><td>{{ a.name }}</td><td class="num">v{{ a.version }}</td><td>{{ a.change }}</td><td><a href="{{ a.source_url }}" rel="noopener">Link</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div></section>
+{% endblock %}
